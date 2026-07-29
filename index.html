@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Girlfriend's Day ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd1dc,#ffe8ec);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:auto;
+}
+
+/* Welcome Screen */
+#welcome{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#ffb6c1,#ffdce6);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    cursor:pointer;
+    transition:opacity 1s;
+}
+
+#welcome h1{
+    color:#ff2f63;
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+#welcome h2{
+    color:#444;
+    margin-bottom:20px;
+}
+
+#welcome p{
+    font-size:22px;
+    color:#555;
+    animation:blink 1.2s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:.4;
+    }
+}
+
+.card{
+    width:90%;
+    max-width:600px;
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+    z-index:10;
+    margin:30px 0;
+}
+
+h1{
+    color:#ff2f63;
+    margin-bottom:15px;
+    font-size:40px;
+}
+
+p{
+    font-size:18px;
+    margin-bottom:20px;
+    color:#444;
+    line-height:1.6;
+}
+
+.question{
+    margin-top:25px;
+}
+
+button{
+    margin-top:15px;
+    padding:14px 28px;
+    border:none;
+    border-radius:40px;
+    background:#ff2f63;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+    background:#ff0d52;
+}
+
+#result{
+    margin-top:30px;
+    font-size:22px;
+    color:#ff2f63;
+    font-weight:bold;
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation:float 6s linear infinite;
+    font-size:24px;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="welcome">
+    <h1>❤️ A Special Surprise ❤️</h1>
+    <h2>For Noor</h2>
+    <p>Click anywhere to begin...</p>
+</div>
+
+<div class="card">
+
+<h1>Happy Girlfriend's Day ❤️</h1>
+
+<p>
+Hi beautiful ❤️<br><br>
+
+I wanted to make something a little different this year...
+So I made this tiny website just for you. 😊
+</p>
+
+<div class="question">
+<h3>Question 1 💕</h3>
+
+<p>Who's the cutest?</p>
+
+<button onclick="answer('Obviously You ❤️')">
+Obviously You ❤️
+</button>
+
+</div>
+
+<div class="question">
+<h3>Question 2 🌸</h3>
+
+<p>How much do you mean to me?</p>
+
+<button onclick="answer('More than words can ever describe 💖')">
+Tap Here 💖
+</button>
+
+</div>
+
+<div class="question">
+<h3>Final Surprise 🎁</h3>
+
+<button onclick="surprise()">
+Open Surprise ❤️
+</button>
+
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const welcome=document.getElementById("welcome");
+
+welcome.addEventListener("click",()=>{
+    welcome.style.opacity="0";
+
+    setTimeout(()=>{
+        welcome.style.display="none";
+    },1000);
+});
+
+function answer(text){
+document.getElementById("result").innerHTML=text;
+}
+
+function surprise(){
+document.getElementById("result").innerHTML=
+"❤️ Thank you for being you.<br><br>I hope you smile every single day because your smile makes my world brighter.I love you my hot sexy baddie gf and future wife. I hope to see you in saree and hope to get a chance to play with your navel and your ones. I love you baby,sexy baddie, my future wife,and best partner. Am missing our moments where us kissing holding hands also me spanking u(myfavourite part).Missing the wall push kiss the most.Anyways i love you baby. Best partner, best teacher, works aren't enough describe you. I hope you will love it. I love u jaan. Your the best also i hope get more pics of you ion mind getting hot pics like previous one hehehe.  Happy Girlfriend's Day  My love your the best and u make proud every day ❤️";
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+heart.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
